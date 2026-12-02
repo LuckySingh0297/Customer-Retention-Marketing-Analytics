@@ -229,7 +229,7 @@ The following are recorded results from the current project documentation. They 
 | Clean customer-sales rows | 805,531 |
 | Qualifying customers | 5,878 |
 | Qualifying distinct invoices | 36,969 |
-| Repeat customers | 4,255 |
+| Repeat customers | 4,225 |
 | Repeat purchase rate | 72.39% |
 | Positive purchase value | Approximately 17.74 million |
 
