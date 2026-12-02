@@ -1,55 +1,65 @@
 # Customer Retention & Marketing Analytics
 
-**An end-to-end Data Analyst project using Excel, MySQL, Python and Power BI**
+**An End-to-End Data Analytics Project | Excel · MySQL · Python · Power BI**
 
 ## 1. Project Overview
 
-Customer retention is an important part of business growth. Understanding how customers purchase, how frequently they return, and how much value they contribute can help businesses make better decisions.
+Customer retention plays an important role in sustainable business growth. Understanding customer purchasing behaviour, purchase frequency, and customer value helps businesses make informed decisions and identify opportunities to improve customer relationships.
 
-In this project, I analysed the **UCI Online Retail II dataset** to understand historical sales performance, customer purchasing behaviour, repeat purchases and customer value.
+In this project, I analysed the **UCI Online Retail II dataset** to investigate historical sales performance, customer purchasing behaviour, repeat purchases, and customer segmentation.
 
-The objective was to transform raw retail transaction data into meaningful business insights and identify customer groups that may need attention from the business.
+I followed an end-to-end data analytics workflow using Microsoft Excel, MySQL, Python, and Power BI to transform raw retail transaction data into meaningful business insights.
 
-This project follows an end-to-end data analysis workflow, from data understanding and preparation to SQL analysis, Python exploration and Power BI reporting.
+The primary objective was to understand customer behaviour, identify valuable customer segments, and provide practical recommendations that could support customer retention and marketing decisions.
 
 ## 2. Business Problem
 
-An online retailer generates thousands of transactions, but raw transaction records alone do not explain customer behaviour.
+An online retail business generates thousands of transactions, but raw transaction records alone do not provide a complete understanding of customer behaviour.
 
-The business needs answers to questions such as:
+The business needs to understand:
 
-- Which countries and product categories contribute the most sales?
+- Which countries and products contribute the most revenue?
 - How does sales performance change over time?
-- How many customers make repeat purchases?
+- How frequently do customers make purchases?
 - Which customers contribute the most revenue?
 - Which customers may need attention from a retention perspective?
-- How can customer purchasing behaviour be grouped into meaningful segments?
+- How can customers be grouped according to their purchasing behaviour?
+- What opportunities exist to improve customer retention?
 
 ### Project Objectives
 
 1. Understand and assess the quality of retail transaction data.
-2. Analyse sales performance across time, countries and products.
-3. Measure customer purchasing frequency and repeat purchases.
+2. Analyse sales performance across time, countries, and products.
+3. Measure customer purchasing frequency and repeat-purchase behaviour.
 4. Perform customer segmentation using RFM analysis.
-5. Build an interactive Power BI dashboard.
-6. Translate analytical results into practical business recommendations.
+5. Identify customer groups that may require retention attention.
+6. Develop interactive Power BI dashboards.
+7. Translate analytical findings into practical business recommendations.
 
-## 3. Dataset
+## 3. Dataset Information
 
 **Dataset:** UCI Online Retail II
 
 **Source:** [UCI Machine Learning Repository – Online Retail II](https://archive.ics.uci.edu/dataset/502/online+retail+ii)
 
-The dataset contains historical online retail transactions from a UK-based online retailer.
+The dataset contains historical transactions from a UK-based online retailer.
 
-The retained-source workflow in the Excel analysis workbook contains **1,067,371 transaction rows**.
+### Dataset Summary
 
-Important fields include:
+| Dataset Information | Details |
+|---|---:|
+| Original transaction records | 1,067,371 |
+| Clean customer-sales records | 805,531 |
+| Qualifying customers | 5,878 |
+| Qualifying distinct invoices | 36,969 |
+| Dataset type | Historical retail transactions |
+
+### Important Dataset Columns
 
 | Column | Description |
 |---|---|
 | Invoice | Invoice number |
-| StockCode | Product code |
+| StockCode | Product identifier |
 | Description | Product description |
 | Quantity | Number of units purchased |
 | InvoiceDate | Transaction date |
@@ -57,29 +67,32 @@ Important fields include:
 | Customer ID | Customer identifier |
 | Country | Customer's country |
 
-Additional analytical fields were created, including line total and invoice type.
+Additional analytical fields were created, including:
 
-**Important:** The source contains returns, cancellations, missing customer identifiers and other records that require careful treatment before customer-level analysis.
+- **Line Total:** Quantity × Unit Price
+- **Invoice Type:** Sale, Cancellation, or Return Adjustment
+
+**Data consideration:** The original dataset contains returns, cancellations, missing customer identifiers, and other records that require careful treatment before customer-level analysis.
 
 ## 4. Tools & Technologies
 
-| Tool | Purpose |
+| Tool / Technology | Application |
 |---|---|
-| Microsoft Excel | Data inspection, data quality checks, analysis and summaries |
-| Power Query | Data preparation and transformation |
-| MySQL | Data querying, filtering, grouping and customer analysis |
-| Python | Data analysis, customer-level calculations and visualisation |
-| Pandas & NumPy | Data manipulation and numerical analysis |
-| Matplotlib & Seaborn | Data visualisation |
-| Power BI | Interactive dashboard and business reporting |
+| Microsoft Excel | Data inspection, validation, analysis, and reporting |
+| Power Query | Data cleaning and transformation |
+| MySQL | Structured querying and customer-level analysis |
+| Python | Exploratory data analysis and customer analytics |
+| Pandas & NumPy | Data manipulation and numerical calculations |
+| Matplotlib & Seaborn | Data visualization |
+| Power BI | Interactive dashboards and business reporting |
 
 ## 5. Project Workflow
 
-### Step 1 – Data Understanding and Data Quality
+### Step 1 – Data Understanding & Quality Assessment
 
-I started by understanding the dataset structure, columns, data types and transaction-level details.
+I started by examining the dataset structure, columns, data types, and transaction-level details.
 
-I checked:
+The assessment included:
 
 - Missing customer identifiers.
 - Missing product descriptions.
@@ -88,22 +101,27 @@ I checked:
 - Unusual transaction values.
 - Duplicate transaction candidates.
 
-**Why?**
+**Why this matters:**
 
-Before calculating business metrics, an analyst needs to understand the quality and limitations of the data. Incorrectly treating returns or cancellations as normal purchases can produce misleading results.
+Data quality is essential for reliable business analysis. Incorrectly treating returns or cancellations as normal purchases can produce misleading revenue and customer metrics.
 
-The raw source was retained so that data-quality decisions could be reviewed.
+The original source data was retained so that data preparation decisions could be reviewed.
 
-### Step 2 – Data Preparation
+### Step 2 – Data Cleaning & Preparation
 
-I prepared the transaction data for analysis and created additional fields, including:
+I used Excel and Power Query to prepare the transaction data for analysis.
 
-- Line Total = Quantity × Unit Price
-- Invoice Type = Sale, Cancellation or Return Adjustment
+Key preparation activities included:
 
-For customer retention and RFM analysis, I used a defined positive-sales population:
+- Reviewing missing values.
+- Identifying duplicate transaction candidates.
+- Identifying cancellations and return transactions.
+- Creating calculated fields.
+- Separating qualifying sales from non-sales transactions.
 
-- Known Customer ID.
+For customer retention and RFM analysis, I used a defined positive-sales population based on:
+
+- Valid Customer ID.
 - Valid invoice.
 - Valid invoice date.
 - Positive quantity.
@@ -112,51 +130,59 @@ For customer retention and RFM analysis, I used a defined positive-sales populat
 
 The recorded clean customer-sales population contains **805,531 transaction rows**.
 
-**Why?**
+**Why this matters:**
 
-Customer retention analysis requires identifiable customers and valid purchase activity. Returns and cancellation transactions should not automatically be treated as positive purchases.
+Customer retention analysis requires identifiable customers and valid purchase activity. Returns and cancellations should not automatically be treated as positive purchases.
 
 ### Step 3 – Excel Analysis
 
-I used Excel and Power Query to inspect, prepare and analyse the dataset.
+I used Microsoft Excel and Power Query for data preparation, validation, and business analysis.
 
-Analysis included:
+The analysis included:
 
 - Data quality assessment.
 - Monthly sales analysis.
-- Country-wise sales analysis.
-- Product category analysis.
-- Customer analysis.
+- Country-wise revenue analysis.
+- Product performance analysis.
+- Customer purchasing behaviour.
 - Cohort retention analysis.
 - RFM segment summaries.
 
-**Why?**
-
-Excel provides a practical way to inspect data, validate calculations and create summaries before moving into deeper analysis.
+**Business value:** Excel provided a practical way to inspect the dataset, validate calculations, and prepare structured summaries before conducting deeper analysis.
 
 ### Step 4 – SQL Analysis Using MySQL
 
-I used MySQL to query the transaction data and perform structured analysis.
+I used MySQL to perform structured business analysis and customer-level calculations.
 
-The analysis focused on:
+Key analytical areas included:
 
-- Sales performance.
+- Sales performance analysis.
 - Distinct invoice counts.
 - Customer-level purchase frequency.
 - Repeat customer identification.
-- Customer retention.
+- Customer retention analysis.
 - Cohort analysis.
-- RFM metrics and segmentation.
+- RFM calculations and segmentation.
 
-**Why?**
+SQL concepts applied:
 
-SQL helps analyse large datasets efficiently. It also allows business questions to be translated into repeatable queries.
+- SELECT, WHERE, ORDER BY.
+- Aggregate functions.
+- GROUP BY and HAVING.
+- JOIN operations.
+- Subqueries.
+- Common Table Expressions (CTEs).
+- Window functions.
 
-An important analytical decision was to count distinct invoices rather than transaction rows when measuring orders, because one invoice can contain multiple product lines.
+**Important analytical decision:**
+
+I used distinct invoice counts rather than transaction-row counts when measuring customer orders because a single invoice can contain multiple product lines.
+
+**Business value:** SQL enabled structured analysis of transaction records and helped translate business questions into repeatable queries.
 
 ### Step 5 – Python Analysis
 
-I used Python, mainly Pandas and NumPy, to perform customer-level analysis and visual exploration.
+I used Python, primarily Pandas and NumPy, for customer-level analysis and exploratory data analysis.
 
 The workflow included:
 
@@ -166,76 +192,101 @@ The workflow included:
 - Calculating customer-level metrics.
 - Measuring repeat purchasing.
 - Performing RFM analysis.
-- Creating visualisations.
+- Creating visualizations.
 
-**Why?**
+Libraries used:
 
-Python makes the analytical process repeatable and provides flexibility for data manipulation, customer segmentation and visualisation.
+- Pandas
+- NumPy
+- Matplotlib
+- Seaborn
+
+**Business value:** Python made the analytical process reproducible and provided flexibility for data manipulation, customer-level calculations, and visualization.
 
 ### Step 6 – RFM Customer Segmentation
 
-I used RFM analysis to understand customer behaviour through three measures:
+I applied RFM analysis to understand customer purchasing behaviour through three dimensions.
 
-| Metric | Meaning |
+| Metric | Business Meaning |
 |---|---|
-| Recency | How recently did the customer purchase? |
-| Frequency | How many distinct qualifying invoices did the customer place? |
-| Monetary | How much positive purchase value did the customer generate? |
+| Recency | How recently a customer made a purchase |
+| Frequency | How many distinct qualifying invoices a customer placed |
+| Monetary | How much positive purchase value a customer generated |
 
 Customers were assigned relative scores from 1 to 5.
 
-The analysis used the following segments:
+The analysis grouped customers into five segments:
 
-- Champions
-- Loyal Customers
-- New / Promising
-- At Risk
-- Needs Attention
+1. Champions
+2. Loyal Customers
+3. New / Promising
+4. At Risk
+5. Needs Attention
 
-**Why?**
+**Business value:**
 
-RFM analysis helps distinguish customers based on their observed purchasing behaviour and provides a practical starting point for retention-focused business discussions.
+RFM segmentation helps businesses distinguish customers based on observed purchasing behaviour and provides a starting point for targeted retention strategies.
 
-The scores are relative to this dataset and the selected customer population.
+The scores are relative to the selected customer population and analysis snapshot.
 
-### Step 7 – Power BI Dashboard
+### Step 7 – Power BI Dashboard Development
 
-I used Power BI to communicate the analytical results through an interactive dashboard.
+I developed an interactive Power BI dashboard to communicate the analytical results.
 
-The documented dashboard design includes:
+#### Key Performance Indicators
 
 - Total Sales Revenue.
 - Total Customers.
 - Total Orders.
 - Repeat Customers.
 - Repeat Purchase Rate.
+
+#### Sales Analysis
+
 - Monthly Revenue Trend.
 - Top 10 Countries by Revenue.
+- Country-wise sales performance.
+
+#### Customer Analysis
+
 - Customer Segmentation.
 - Repeat vs One-Time Customers.
-- Country, Date and Customer Segment slicers.
+- Customer purchasing patterns.
 
-**Why?**
+#### Interactive Filters
 
-A dashboard helps business users understand key performance indicators and explore sales and customer patterns without having to read raw data or SQL queries.
+- Country.
+- Date.
+- Customer Segment.
+
+**Business value:**
+
+The dashboard allows business users to explore sales performance and customer behaviour through interactive visualizations instead of relying only on raw transaction records or SQL queries.
 
 ## 6. Key Analytical Results
 
-The following are recorded results from the current project documentation. They should be treated as provisional until all tools have been reconciled.
+The following results are recorded in the project analysis.
 
-| Metric | Recorded Result |
+### Dataset Validation
+
+| Metric | Result |
 |---|---:|
-| Source transaction rows | 1,067,371 |
-| Clean customer-sales rows | 805,531 |
+| Original transaction records | 1,067,371 |
+| Clean customer-sales records | 805,531 |
 | Qualifying customers | 5,878 |
 | Qualifying distinct invoices | 36,969 |
-| Repeat customers | 4,225 |
-| Repeat purchase rate | 72.39% |
-| Positive purchase value | Approximately 17.74 million |
 
-**Validation note:** A later Power BI report records 4,225 repeat customers and a 71.88% repeat purchase rate. This difference is being investigated. The repeat-purchase KPI should not be treated as final until the same customer population and calculation are verified across Excel, SQL, Python and Power BI.
+### Repeat Purchase Analysis
 
-### Recorded RFM Segment Summary
+Repeat purchasing was analysed using distinct invoice counts per customer.
+
+The repeat-customer count and repeat-purchase rate are excluded from the final KPI summary pending reconciliation across Excel, MySQL, Python, and Power BI.
+
+This validation is necessary to ensure that all tools use the same customer population, repeat-purchase definition, and denominator.
+
+### RFM Customer Segmentation Results
+
+The recorded Python analysis produced the following segment distribution:
 
 | Customer Segment | Customers | Share |
 |---|---:|---:|
@@ -244,50 +295,75 @@ The following are recorded results from the current project documentation. They 
 | At Risk | 825 | 14.04% |
 | Loyal Customers | 705 | 11.99% |
 | New / Promising | 441 | 7.50% |
+| **Total** | **5,878** | **100%** |
 
-These are recorded Python analysis results. Exact agreement with the Power BI segmentation still requires validation.
+**Interpretation:** Needs Attention represents the largest recorded customer segment, while Champions represents approximately 22% of the customer population.
 
-## 7. Business Insights
+These results are recorded Python outputs and should be interpreted within the selected RFM methodology.
 
-Based on the recorded analysis:
+## 7. Key Business Insights
 
-**1. Customer value is concentrated among Champions**
+### 1. Customer Value Concentration
 
-The Champions segment contributes the largest recorded revenue among the RFM groups. Understanding this group's purchasing behaviour may help the business identify ways to maintain valuable customer relationships.
+The Champions segment contributes the largest recorded revenue among the RFM groups.
 
-**2. Needs Attention is the largest customer segment**
+Understanding the purchasing behaviour of these customers can help identify opportunities to maintain valuable customer relationships.
 
-Approximately 44.49% of the recorded RFM customer population falls into Needs Attention. This group could be investigated further to understand its purchase history and identify potential retention opportunities.
+### 2. Large Needs Attention Segment
 
-**3. Repeat purchasing is an important metric**
+Approximately 44.49% of the recorded customer population falls into the Needs Attention segment.
 
-Measuring distinct invoices per customer provides a clearer picture of repeat purchasing than counting transaction rows.
+This group could be investigated further to understand historical purchase patterns and potential retention opportunities.
 
-**4. Geographic analysis helps identify sales concentration**
+### 3. Importance of Repeat Purchasing
 
-Country-wise revenue analysis helps identify the markets contributing most to historical sales. The recorded Power BI analysis identifies the United Kingdom as the highest-revenue country.
+Measuring distinct invoices per customer provides a clearer understanding of purchasing frequency than counting individual transaction rows.
+
+### 4. Geographic Sales Concentration
+
+Country-wise revenue analysis helps identify markets contributing most to historical sales.
+
+The recorded Power BI analysis identifies the United Kingdom as the highest-revenue country.
 
 ## 8. Business Recommendations
 
-Based on the analysis, I would recommend:
+Based on the analysis, the following actions could support business decision-making:
 
-- Study Champions to understand their purchase frequency and product preferences.
-- Investigate the Needs Attention segment to identify customers who may benefit from further retention analysis.
-- Review At Risk customers based on their last purchase date and historical order frequency.
-- Monitor monthly sales trends and country-wise performance.
-- Collect campaign cost, channel and customer exposure data in future so that marketing campaign performance and ROI can be measured.
+**1. Focus on High-Value Customers**
 
-These are recommendations for further investigation, not proven campaign outcomes.
+Study Champions to understand their purchasing frequency, order patterns, and product preferences.
+
+**2. Investigate Customers Needing Attention**
+
+Review the purchasing history of this segment to identify customers who may benefit from further retention analysis.
+
+**3. Monitor At-Risk Customers**
+
+Review customers in the At Risk segment based on their last purchase date and historical order frequency.
+
+**4. Monitor Sales Performance**
+
+Regularly review monthly revenue trends and country-wise performance to identify changes in business activity.
+
+**5. Improve Customer Retention Measurement**
+
+Track repeat purchasing and retention metrics consistently to understand changes in customer behaviour.
+
+**6. Strengthen Marketing Measurement**
+
+Collect additional campaign expenditure, marketing channel, and customer exposure data to enable future campaign performance and ROI analysis.
+
+These recommendations represent potential business actions for further investigation, not proven campaign outcomes.
 
 ## 9. Project Limitations
 
-- The dataset represents historical transactions, not current customer behaviour.
+- The dataset contains historical transactions and does not represent current customer behaviour.
 - Some transactions have missing customer identifiers.
 - Returns and cancellations require separate treatment from positive sales.
-- RFM scores depend on the selected population, snapshot date and scoring method.
-- The dataset does not provide campaign expenditure or campaign exposure data.
-- Campaign ROI cannot be calculated from the available information.
-- The analysis cannot prove why a customer stopped purchasing.
+- RFM scores depend on the selected customer population, snapshot date, and scoring method.
+- The dataset does not include marketing campaign expenditure or customer campaign exposure.
+- Marketing campaign ROI cannot be calculated using the available data.
+- The analysis cannot establish why an individual customer stopped purchasing.
 
 ## 10. Repository Structure
 
@@ -297,11 +373,11 @@ Project-2-Customer-Retention-Marketing-Analytics/
 ├── README.md
 │
 ├── Excel/
-│   ├── Project_2_Excel_Analysis.xlsx
-│   └── Project_2_Excel_Handoff.xlsx
+│   ├── Excel_Analysis.xlsx
+│   └── Excel_Handoff.xlsx
 │
 ├── SQL/
-│   └── Project_2_Customer_Retention_Analytics.sql
+│   └── Customer_Retention_Analytics.sql
 │
 ├── Python/
 │   ├── Customer_Retention_Analysis.ipynb
@@ -312,7 +388,7 @@ Project-2-Customer-Retention-Marketing-Analytics/
 │   └── Dashboard_Screenshots/
 │
 ├── Documentation/
-│   ├── Project_2_Final_Data_Analyst_Report.docx
+│   ├── Final_Data_Analyst_Report.docx
 │   ├── Project_Guide.docx
 │   ├── Excel_Report.docx
 │   ├── SQL_Report.docx
@@ -323,22 +399,31 @@ Project-2-Customer-Retention-Marketing-Analytics/
     └── README.md
 ```
 
-*The folder and filenames above are the proposed repository structure. Use the actual final filenames when organising the repository.*
+*Note: Confirm that the folder names and filenames match the actual repository before publishing.*
 
 ## 11. Conclusion
 
-This project helped me understand how raw retail transaction data can be transformed into meaningful business information.
+This project demonstrates how raw retail transaction data can be transformed into meaningful business information through a structured data analytics workflow.
 
-I followed an analytical workflow that included data understanding, data quality assessment, data preparation, SQL querying, Python analysis, customer segmentation and Power BI reporting.
+By combining Excel, MySQL, Python, and Power BI, I analysed sales performance, customer purchasing patterns, repeat purchases, and customer segmentation.
 
-The main objective was not simply to create charts or write queries, but to understand the business questions behind the data, choose appropriate analytical methods and communicate findings in a way that supports business decisions.
+The project strengthened my practical understanding of:
 
-**The project demonstrates my practical learning and application of Excel, SQL, Python and Power BI for Data Analyst responsibilities.**
+- Data quality assessment and preparation.
+- SQL-based business analysis.
+- Python-based customer analytics.
+- RFM customer segmentation.
+- Interactive dashboard development.
+- Business insight generation and communication.
+
+The objective was not simply to create charts or write SQL queries, but to understand the business questions behind the data, apply appropriate analytical methods, and communicate findings that could support informed business decisions.
 
 ---
 
 **Project Category:** Data Analytics | Customer Analytics | Retail Analytics
 
-**Tools:** Excel | MySQL | Python | Power BI
+**Tools:** Microsoft Excel | Power Query | MySQL | Python | Pandas | Power BI
 
 **Dataset:** UCI Online Retail II
+
+**Project Type:** End-to-End Business Analytics Portfolio Project
